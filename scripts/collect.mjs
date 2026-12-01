@@ -1,6 +1,6 @@
-// Collects the docs of every public repository of OWNER tagged with TOPIC into
-// src/content/docs/<repo>/, and writes src/projects.json for the sidebar and the
-// landing page. Run before `astro build`; everything it writes is git-ignored.
+// Collects the docs of each repository listed in projects.json (public repositories of
+// OWNER only) into src/content/docs/<repo>/, and writes src/sidebar.json for the sidebar
+// and the landing page, in the list's order. Run before `astro build`; everything it writes is git-ignored.
 //
 // Per repository:
 //   docs/index.md      -> /<repo>/            ("Overview", first in the sidebar)
@@ -13,14 +13,13 @@
 //   GITHUB_TOKEN   optional; raises the GitHub API rate limit
 //   LOCAL_REPOS    optional, "name=/path,name2=/path2": read these repositories from a
 //                  local checkout instead of GitHub (to preview unpushed docs). They must
-//                  still be public on GitHub, but need not carry the topic yet.
+//                  still be listed in projects.json and public on GitHub.
 
 import { execFileSync } from "node:child_process";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const OWNER = "vmenon04";
-const TOPIC = "docs-site";
 const OUT = "src/content/docs";
 const API = "https://api.github.com";
 
@@ -200,7 +199,7 @@ async function collectRepo(repo) {
 
 function landingPage(projects) {
   const cards = projects
-    .map((p) => `  <LinkCard title={${JSON.stringify(p.name)}} description={${JSON.stringify(p.description)}} href={${JSON.stringify(`/${p.name}/`)}} />`)
+    .map((p) => `  <LinkCard title={${JSON.stringify(p.label)}} description={${JSON.stringify(p.description)}} href={${JSON.stringify(`/${p.name}/`)}} />`)
     .join("\n");
   return `---
 title: Docs
@@ -219,20 +218,21 @@ ${cards}
 `;
 }
 
-const search = await api(`/search/repositories?q=${encodeURIComponent(`user:${OWNER} topic:${TOPIC} is:public fork:false`)}&per_page=100`);
-// A local preview may include a repository not tagged yet; it must still be public.
-for (const name of Object.keys(local)) {
-  if (!search.items.some((repo) => repo.name === name)) search.items.push(await api(`/repos/${OWNER}/${name}`));
+const list = JSON.parse(await readFile("projects.json", "utf8"));
+const repos = [];
+for (const { repo: name } of list) {
+  const repo = await api(`/repos/${OWNER}/${name}`);
+  // Never publish a private repository, even if it is listed.
+  if (repo.private || repo.visibility !== "public" || repo.owner.login !== OWNER) {
+    throw new Error(`${name} is listed in projects.json but is not a public repository of ${OWNER}`);
+  }
+  repos.push(repo);
 }
-// Never publish a private repository, whatever the search returned.
-const repos = search.items.filter((repo) => !repo.private && repo.visibility === "public" && repo.owner.login === OWNER);
-repos.sort((a, b) => a.name.localeCompare(b.name));
 
 await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 const projects = [];
-for (const repo of repos) projects.push(await collectRepo(repo));
+for (const [i, repo] of repos.entries()) projects.push({ ...(await collectRepo(repo)), label: list[i].label ?? repo.name });
 await writeFile(path.join(OUT, "index.mdx"), landingPage(projects));
-await writeFile("src/projects.json", JSON.stringify(projects, null, 2) + "\n");
+await writeFile("src/sidebar.json", JSON.stringify(projects, null, 2) + "\n");
 for (const p of projects) console.log(`${p.name}: ${p.pages} pages${local[p.name] ? " (local checkout)" : ""}`);
-if (projects.length === 0) console.log(`no public repositories of ${OWNER} carry the topic ${TOPIC}`);

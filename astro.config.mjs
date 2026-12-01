@@ -4,8 +4,8 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 // Written by scripts/collect.mjs: one sidebar group per project, overview first.
-const projects = existsSync('./src/projects.json')
-	? JSON.parse(readFileSync('./src/projects.json', 'utf8'))
+const projects = existsSync('./src/sidebar.json')
+	? JSON.parse(readFileSync('./src/sidebar.json', 'utf8'))
 	: [];
 
 export default defineConfig({
@@ -20,8 +20,8 @@ export default defineConfig({
 			description: 'Documentation for my open-source projects.',
 			customCss: ['./src/styles/custom.css'],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/vmenon04' }],
-			sidebar: projects.map((/** @type {{ name: string }} */ project) => ({
-				label: project.name,
+			sidebar: projects.map((/** @type {{ name: string, label: string }} */ project) => ({
+				label: project.label,
 				items: [{ autogenerate: { directory: project.name } }],
 			})),
 		}),

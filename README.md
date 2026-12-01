@@ -6,7 +6,7 @@ The pages are not kept here. Each project keeps its docs in its own repository, 
 
 ## Adding a project
 
-Add the topic `docs-site` to a public repository. The next build (hourly, or run the Rebuild workflow by hand) picks it up:
+Add the repository to `projects.json`, with the name shown on the site. The list's order is the order on the landing page and in the sidebar. The next build (on the push here) picks it up, and the hourly rebuild keeps it current:
 
 | In the repository | On the site |
 | --- | --- |
@@ -20,7 +20,7 @@ Add the topic `docs-site` to a public repository. The next build (hourly, or run
 - The landing page card uses the overview's front-matter `description`, else the repository description, else the overview's first sentence.
 - Citations are Markdown footnotes (`[^name]`); they render under "References".
 
-Private repositories are never published, whether tagged or not.
+Only public repositories can be listed: the build fails on a private one rather than publish it.
 
 ## Local preview
 
