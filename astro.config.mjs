@@ -11,6 +11,13 @@ const projects = existsSync('./src/sidebar.json')
 
 export default defineConfig({
 	site: 'https://docs.vasumenon.com',
+	// whoop was renamed vhoop on 2026-12-01; keep its first links working.
+	redirects: Object.fromEntries(
+		['', 'getting-started/', 'experiments/', 'band/', 'architecture/'].map((page) => [
+			`/whoop/${page}`,
+			`/vhoop/${page}`,
+		]),
+	),
 	markdown: {
 		// Projects cite their sources with Markdown footnotes.
 		remarkRehype: { footnoteLabel: 'References', footnoteLabelProperties: {} },
