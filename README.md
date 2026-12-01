@@ -1,0 +1,31 @@
+# docs
+
+The source of [docs.vasumenon.com](https://docs.vasumenon.com): documentation for my projects, built with [Starlight](https://starlight.astro.build) and published to GitHub Pages.
+
+The pages are not kept here. Each project keeps its docs in its own repository, next to its code, and this site collects them on every build.
+
+## Adding a project
+
+Add the topic `docs-site` to a public repository. The next build (hourly, or run the Deploy workflow by hand) picks it up:
+
+| In the repository | On the site |
+| --- | --- |
+| `docs/index.md` | `/<repo>/`, the overview, first in the sidebar |
+| `README.md` | `/<repo>/getting-started/` (or the overview, if there is no `docs/index.md`) |
+| `docs/<page>.md` | `/<repo>/<page>/` |
+
+- The first `# ` heading is the page title. Front matter in a page, if any, is kept and wins.
+- The sidebar follows the order in which the overview first links to each page; pages it does not link to come after, alphabetically.
+- Relative links between published pages become site links; links to other files go to GitHub.
+- The landing page card uses the overview's front-matter `description`, else the repository description, else the overview's first sentence.
+- Citations are Markdown footnotes (`[^name]`); they render under "References".
+
+Private repositories are never published, whether tagged or not.
+
+## Local preview
+
+```sh
+npm ci
+GITHUB_TOKEN=$(gh auth token) npm run collect     # or LOCAL_REPOS=whoop=../whoop-lab to use unpushed docs
+npm run dev
+```

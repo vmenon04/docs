@@ -1,0 +1,5 @@
+/* Footnote citations: [1][2] rather than a run of digits. */
+sup a[data-footnote-ref]::before { content: '['; }
+sup a[data-footnote-ref]::after { content: ']'; }
+sup a[data-footnote-ref] { text-decoration: none; }
+.footnotes { font-size: var(--sl-text-sm); }
