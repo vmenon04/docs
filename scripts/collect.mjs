@@ -15,6 +15,7 @@
 //                  local checkout instead of GitHub (to preview unpushed docs). They must
 //                  still be public on GitHub, but need not carry the topic yet.
 
+import { execFileSync } from "node:child_process";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -62,8 +63,9 @@ async function listFiles(repo, branch) {
   if (local[repo.name]) {
     const root = local[repo.name];
     const docs = (await walk(path.join(root, "docs"))).map((f) => `docs/${f}`);
-    const top = (await readdir(root)).filter((f) => !f.startsWith("."));
-    return [...top, ...docs];
+    // Tracked files, plus docs not committed yet.
+    const tracked = execFileSync("git", ["-C", root, "ls-files"], { encoding: "utf8" }).split("\n").filter(Boolean);
+    return [...new Set([...tracked, ...docs])];
   }
   const tree = await api(`/repos/${OWNER}/${repo.name}/git/trees/${branch}?recursive=1`);
   return tree.tree.filter((entry) => entry.type === "blob").map((entry) => entry.path);
@@ -103,7 +105,8 @@ function rewriteLinks(body, ctx) {
     const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(ctx.source), file));
     const suffix = anchor ? `#${anchor}` : "";
     if (!isImage && ctx.pages.has(resolved)) return ctx.pages.get(resolved) + suffix;
-    const kind = isImage ? "raw" : "blob";
+    const isDir = !ctx.files.includes(resolved) && ctx.files.some((f) => f.startsWith(`${resolved}/`));
+    const kind = isImage ? "raw" : isDir ? "tree" : "blob";
     return `https://github.com/${OWNER}/${ctx.repo}/${kind}/${ctx.branch}/${resolved}${suffix}`;
   };
   let fenced = false;
@@ -158,7 +161,7 @@ async function collectRepo(repo) {
   for (const [file] of plan) {
     const [frontMatter, text] = splitFrontMatter(await raw(repo, branch, file));
     const [heading, body] = takeTitle(text);
-    sources.set(file, { frontMatter, heading, body: rewriteLinks(body, { source: file, repo: repo.name, branch, pages }) });
+    sources.set(file, { frontMatter, heading, body: rewriteLinks(body, { source: file, repo: repo.name, branch, pages, files }) });
   }
 
   // The overview's links set the sidebar order: pages in the order it first links to
