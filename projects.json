@@ -2,6 +2,6 @@
   { "repo": "vhoop", "label": "vhoop" },
   { "repo": "tally", "label": "tally" },
   { "repo": "beli", "label": "beli" },
-  { "repo": "minecraft", "label": "Minecraft" },
+  { "repo": "minecraft", "label": "minecraft" },
   { "repo": "renovate", "label": "renovate" }
 ]
