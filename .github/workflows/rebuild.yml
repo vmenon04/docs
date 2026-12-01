@@ -1,6 +1,6 @@
-# Cloudflare Pages builds and deploys this site on every push to main. Project repos
+# Cloudflare Workers Builds builds and deploys this site on every push to main. Project repos
 # change without pushing here, so this asks Cloudflare for a fresh build every hour
-# (or now, with "Run workflow"). CF_DEPLOY_HOOK is the Pages project's deploy hook URL.
+# (or now, with "Run workflow"). CF_DEPLOY_HOOK is the Worker's deploy hook URL.
 name: Rebuild
 
 on:
@@ -14,7 +14,7 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger a Cloudflare Pages build
+      - name: Trigger a Cloudflare build
         env:
           HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
         run: |

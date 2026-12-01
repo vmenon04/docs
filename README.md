@@ -1,6 +1,6 @@
 # docs
 
-The source of [docs.vasumenon.com](https://docs.vasumenon.com): documentation for my projects, built with [Starlight](https://starlight.astro.build) and hosted on Cloudflare Pages.
+The source of [docs.vasumenon.com](https://docs.vasumenon.com): documentation for my projects, built with [Starlight](https://starlight.astro.build) and hosted on Cloudflare Workers (static assets, `wrangler.jsonc`).
 
 The pages are not kept here. Each project keeps its docs in its own repository, next to its code, and this site collects them on every build.
 
@@ -32,13 +32,13 @@ npm run dev
 
 ## Hosting
 
-Cloudflare Pages builds this repository on every push to `main`:
+Cloudflare Workers Builds builds and deploys this repository on every push to `main`:
 
 | Setting | Value |
 | --- | --- |
 | Build command | `npm run collect && npm run build` |
-| Output directory | `dist` |
+| Deploy command | `npx wrangler deploy` (serves `dist/`, see `wrangler.jsonc`) |
 | Environment | `NODE_VERSION=24`; optionally `GITHUB_TOKEN` (any token that can read public repositories) if builds hit GitHub's anonymous rate limit |
 | Custom domain | `docs.vasumenon.com` |
 
-The Rebuild workflow calls the project's deploy hook (secret `CF_DEPLOY_HOOK`) every hour, so changes in project repositories appear without a push here.
+The Rebuild workflow calls the Worker's deploy hook (secret `CF_DEPLOY_HOOK`) every hour, so changes in project repositories appear without a push here.
