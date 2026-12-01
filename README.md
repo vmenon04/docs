@@ -1,12 +1,12 @@
 # docs
 
-The source of [docs.vasumenon.com](https://docs.vasumenon.com): documentation for my projects, built with [Starlight](https://starlight.astro.build) and published to GitHub Pages.
+The source of [docs.vasumenon.com](https://docs.vasumenon.com): documentation for my projects, built with [Starlight](https://starlight.astro.build) and hosted on Cloudflare Pages.
 
 The pages are not kept here. Each project keeps its docs in its own repository, next to its code, and this site collects them on every build.
 
 ## Adding a project
 
-Add the topic `docs-site` to a public repository. The next build (hourly, or run the Deploy workflow by hand) picks it up:
+Add the topic `docs-site` to a public repository. The next build (hourly, or run the Rebuild workflow by hand) picks it up:
 
 | In the repository | On the site |
 | --- | --- |
@@ -29,3 +29,16 @@ npm ci
 GITHUB_TOKEN=$(gh auth token) npm run collect     # or LOCAL_REPOS=whoop=../whoop-lab to use unpushed docs
 npm run dev
 ```
+
+## Hosting
+
+Cloudflare Pages builds this repository on every push to `main`:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run collect && npm run build` |
+| Output directory | `dist` |
+| Environment | `NODE_VERSION=24`; optionally `GITHUB_TOKEN` (any token that can read public repositories) if builds hit GitHub's anonymous rate limit |
+| Custom domain | `docs.vasumenon.com` |
+
+The Rebuild workflow calls the project's deploy hook (secret `CF_DEPLOY_HOOK`) every hour, so changes in project repositories appear without a push here.
