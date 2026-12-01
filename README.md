@@ -11,13 +11,14 @@ Add the repository to `projects.json`, with the name shown on the site. The list
 | In the repository | On the site |
 | --- | --- |
 | `docs/index.md` | `/<repo>/`, the overview, first in the sidebar |
-| `README.md` | `/<repo>/getting-started/` (or the overview, if there is no `docs/index.md`) |
+| `README.md` | `/<repo>/getting-started/`, or `/<repo>/quick-start/` if the repository has its own `docs/getting-started.md` (or the overview, if there is no `docs/index.md`) |
 | `docs/<page>.md` | `/<repo>/<page>/` |
 
 - The first `# ` heading is the page title. Front matter in a page, if any, is kept and wins.
 - The sidebar follows the order in which the overview first links to each page; pages it does not link to come after, alphabetically.
 - Relative links between published pages become site links; links to other files go to GitHub.
 - The landing page card uses the overview's front-matter `description`, else the repository description, else the overview's first sentence.
+- ` ```mermaid ` code blocks render as diagrams.
 - Citations are Markdown footnotes (`[^name]`); they render under "References".
 
 Only public repositories can be listed: the build fails on a private one rather than publish it.

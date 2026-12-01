@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import mermaid from 'astro-mermaid';
 
 // Written by scripts/collect.mjs: one sidebar group per project, overview first.
 const projects = existsSync('./src/sidebar.json')
@@ -15,6 +16,9 @@ export default defineConfig({
 		remarkRehype: { footnoteLabel: 'References', footnoteLabelProperties: {} },
 	},
 	integrations: [
+		// Projects' ```mermaid blocks become diagrams, following the light or dark theme.
+		// It must come before Starlight.
+		mermaid({ autoTheme: true }),
 		starlight({
 			title: 'Docs',
 			description: 'Documentation for my open-source projects.',

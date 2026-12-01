@@ -1,4 +1,7 @@
 [
   { "repo": "whoop", "label": "whoop-lab" },
-  { "repo": "minecraft", "label": "Minecraft" }
+  { "repo": "tally", "label": "tally" },
+  { "repo": "beli", "label": "beli" },
+  { "repo": "minecraft", "label": "Minecraft" },
+  { "repo": "renovate", "label": "renovate" }
 ]

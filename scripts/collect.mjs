@@ -148,9 +148,11 @@ async function collectRepo(repo) {
     plan.set(file, slug === "index" ? { slug: "", label: "Overview", order: 0 } : { slug });
   }
   if (readme) {
-    plan.set(readme, hasOverview
-      ? { slug: "getting-started", label: "Getting started", order: 1, title: "Getting started" }
-      : { slug: "", label: "Overview", order: 0 });
+    // A project with its own docs/getting-started.md gets the README as "Quick start".
+    const [slug, label] = docs.includes("docs/getting-started.md")
+      ? ["quick-start", "Quick start"]
+      : ["getting-started", "Getting started"];
+    plan.set(readme, hasOverview ? { slug, label, order: 1, title: label } : { slug: "", label: "Overview", order: 0 });
   }
   const pages = new Map(
     [...plan].map(([file, page]) => [file, `/${repo.name}/${page.slug ? page.slug.replace(/\/index$/, "") + "/" : ""}`]),
