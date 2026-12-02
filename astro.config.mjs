@@ -29,6 +29,12 @@ export default defineConfig({
 		starlight({
 			title: 'Docs',
 			description: 'Documentation for my open-source projects.',
+			// The same icon as vasumenon.com.
+			favicon: '/favicon.png',
+			head: [
+				{ tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+			],
 			customCss: ['./src/styles/custom.css'],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/vmenon04' }],
 			sidebar: projects.map((/** @type {{ name: string, label: string }} */ project) => ({
