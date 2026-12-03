@@ -3,3 +3,6 @@ sup a[data-footnote-ref]::before { content: '['; }
 sup a[data-footnote-ref]::after { content: ']'; }
 sup a[data-footnote-ref] { text-decoration: none; }
 .footnotes { font-size: var(--sl-text-sm); }
+
+/* Each project's source link, last in its sidebar group: quieter than its pages. */
+.source-link { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }

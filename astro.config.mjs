@@ -41,7 +41,15 @@ export default defineConfig({
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/vmenon04' }],
 			sidebar: projects.map((/** @type {{ name: string, label: string }} */ project) => ({
 				label: project.label,
-				items: [{ autogenerate: { directory: project.name } }],
+				items: [
+					{ autogenerate: { directory: project.name } },
+					// Last in each project's group, small: its code.
+					{
+						label: 'source ↗',
+						link: `https://github.com/vmenon04/${project.name}`,
+						attrs: { class: 'source-link' },
+					},
+				],
 			})),
 		}),
 	],
