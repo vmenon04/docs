@@ -204,7 +204,7 @@ function landingPage(projects) {
     .map((p) => `  <LinkCard title={${JSON.stringify(p.label)}} description={${JSON.stringify(p.description)}} href={${JSON.stringify(`/${p.name}/`)}} />`)
     .join("\n");
   return `---
-title: Docs
+title: docs
 description: Documentation for my open-source projects.
 template: splash
 hero:

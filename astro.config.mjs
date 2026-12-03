@@ -29,7 +29,7 @@ export default defineConfig({
 		// It must come before Starlight.
 		mermaid({ autoTheme: true }),
 		starlight({
-			title: 'Docs',
+			title: 'docs',
 			description: 'Documentation for my open-source projects.',
 			// The same icon as vasumenon.com.
 			favicon: '/favicon.png',
