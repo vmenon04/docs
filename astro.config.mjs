@@ -11,12 +11,14 @@ const projects = existsSync('./src/sidebar.json')
 
 export default defineConfig({
 	site: 'https://docs.vasumenon.com',
-	// whoop was renamed vhoop on 2026-12-01; keep its first links working.
+	// whoop was renamed vhoop on 2026-12-01, and vhoop Tether on 2026-12-03; keep the old links
+	// working. Experiments were retired, so their page goes to the overview.
 	redirects: Object.fromEntries(
-		['', 'getting-started/', 'experiments/', 'band/', 'architecture/'].map((page) => [
-			`/whoop/${page}`,
-			`/vhoop/${page}`,
-		]),
+		['whoop', 'vhoop'].flatMap((old) =>
+			['', 'getting-started/', 'band/', 'architecture/', 'whoop-comparison/', 'experiments/'].map(
+				(page) => [`/${old}/${page}`, `/tether/${page === 'experiments/' ? '' : page}`],
+			),
+		),
 	),
 	markdown: {
 		// Projects cite their sources with Markdown footnotes.
