@@ -1,0 +1,19 @@
+---
+// Starlight's header icons, with a text link back to the main site in front of them.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+---
+
+<a href="https://vasumenon.com" class="main-site-link">vasumenon.com</a>
+<Default />
+
+<style>
+	.main-site-link {
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+		text-decoration: none;
+		margin-inline-end: 0.5rem;
+	}
+	.main-site-link:hover {
+		color: var(--sl-color-white);
+	}
+</style>

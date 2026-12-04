@@ -38,6 +38,8 @@ export default defineConfig({
 				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
 			],
 			customCss: ['./src/styles/custom.css'],
+			// Adds a link back to vasumenon.com before the header's icons.
+			components: { SocialIcons: './src/components/SocialIcons.astro' },
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/vmenon04' }],
 			sidebar: projects.map((/** @type {{ name: string, label: string }} */ project) => ({
 				label: project.label,
