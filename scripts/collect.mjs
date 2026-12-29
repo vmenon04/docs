@@ -6,6 +6,7 @@
 //   docs/index.md      -> /<repo>/            ("Overview", first in the sidebar)
 //   README.md          -> /<repo>/getting-started/ (or /<repo>/ when there is no docs/index.md)
 //   docs/<path>.md     -> /<repo>/<path>/
+//   docs/design/       -> not published: working documents
 // The first "# " heading becomes the page title. Relative links to published pages are
 // rewritten to their URLs; links to other files in the repository go to GitHub.
 //
@@ -138,7 +139,7 @@ async function collectRepo(repo) {
   const branch = repo.default_branch;
   const files = await listFiles(repo, branch);
   const readme = files.find((f) => /^readme\.md$/i.test(f));
-  const docs = files.filter((f) => /^docs\/.+\.md$/i.test(f)).sort();
+  const docs = files.filter((f) => /^docs\/(?!design\/).+\.md$/i.test(f)).sort();
   const hasOverview = docs.includes("docs/index.md");
 
   // source path -> { slug, label, order, title }
