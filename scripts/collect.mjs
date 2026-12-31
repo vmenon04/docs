@@ -123,6 +123,36 @@ function rewriteLinks(body, ctx) {
     .join("\n");
 }
 
+// GitHub's alerts (https://docs.github.com/en/get-started/writing-on-github) as Starlight's asides.
+const ALERTS = { NOTE: "note", TIP: "tip", IMPORTANT: "note", WARNING: "caution", CAUTION: "danger" };
+
+/** Turns "> [!WARNING]" and the quoted lines after it into an aside. */
+function rewriteAlerts(body) {
+  const out = [];
+  let fenced = false;
+  let inside = false;
+  for (const line of body.split("\n")) {
+    if (inside && !line.startsWith(">")) {
+      out.push(":::");
+      inside = false;
+    }
+    if (inside) {
+      out.push(line.replace(/^> ?/, ""));
+      continue;
+    }
+    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+    const kind = !fenced && line.match(/^> ?\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*$/i)?.[1].toUpperCase();
+    if (kind) {
+      out.push(`:::${ALERTS[kind]}[${kind[0]}${kind.slice(1).toLowerCase()}]`);
+      inside = true;
+    } else {
+      out.push(line);
+    }
+  }
+  if (inside) out.push(":::");
+  return out.join("\n");
+}
+
 const yaml = (value) => JSON.stringify(value); // JSON strings are valid YAML scalars
 
 function firstParagraph(body) {
@@ -163,7 +193,7 @@ async function collectRepo(repo) {
   for (const [file] of plan) {
     const [frontMatter, text] = splitFrontMatter(await raw(repo, branch, file));
     const [heading, body] = takeTitle(text);
-    sources.set(file, { frontMatter, heading, body: rewriteLinks(body, { source: file, repo: repo.name, branch, pages, files }) });
+    sources.set(file, { frontMatter, heading, body: rewriteLinks(rewriteAlerts(body), { source: file, repo: repo.name, branch, pages, files }) });
   }
 
   // The overview's links set the sidebar order: pages in the order it first links to
