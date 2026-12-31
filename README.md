@@ -20,6 +20,7 @@ Add the repository to `projects.json`, with the name shown on the site. The list
 - Relative links between published pages become site links; links to other files go to GitHub.
 - The landing page card uses the overview's front-matter `description`, else the repository description, else the overview's first sentence.
 - ` ```mermaid ` code blocks render as diagrams.
+- GitHub alerts (`> [!WARNING]` and the other four) render as boxes.
 - Citations are Markdown footnotes (`[^name]`); they render under "References".
 
 Only public repositories can be listed: the build fails on a private one rather than publish it.
